@@ -4,11 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Esperienze | Luca Buratto</title>
+    <meta name="description" content="Esperienze professionali, imprenditoriali e formazione di Luca Buratto: contabilità, statistica, analisi tecnica e gestione logistica." />
     <style>
         :root {
             --navy-deep: #0a192f;
             --blue-light: #60a5fa;
             --surface: rgba(30, 41, 59, 0.7);
+            --surface-soft: rgba(15, 23, 42, 0.45);
             --text: #f8fafc;
             --muted: #94a3b8;
             --line: rgba(255, 255, 255, 0.1);
@@ -32,7 +34,13 @@
             background-attachment: fixed;
             color: var(--text);
             line-height: 1.65;
-            min-height: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1;
         }
 
         a {
@@ -42,8 +50,7 @@
         }
 
         a:hover {
-            text-decoration: none;
-            color: white;
+            color: #ffffff;
             filter: brightness(1.2);
         }
 
@@ -87,8 +94,79 @@
             font-size: 0.95rem;
         }
 
+        nav a.active {
+            color: #ffffff;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 4px;
+        }
+
+        .hero {
+            padding: 50px 0 32px;
+        }
+
+        .hero-box {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 36px 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 2.2rem;
+            line-height: 1.2;
+            color: #ffffff;
+        }
+
+        .subtitle {
+            margin: 0 0 16px;
+            color: var(--accent);
+            font-size: 1.05rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .btn.primary {
+            background: var(--accent);
+            color: var(--navy-deep);
+            border-color: var(--accent);
+            font-weight: 700;
+        }
+
+        .btn.primary:hover {
+            background: #7dd3fc;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+        }
+
         section {
-            padding-top: 40px;
+            scroll-margin-top: 100px;
             margin-bottom: 32px;
         }
 
@@ -103,11 +181,71 @@
 
         h2 {
             margin-top: 0;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
             font-size: 1.6rem;
             color: var(--accent);
             border-bottom: 1px solid var(--line);
             padding-bottom: 10px;
+        }
+
+        .timeline {
+            display: grid;
+            gap: 20px;
+        }
+
+        .exp-item {
+            background: var(--surface-soft);
+            border: 1px solid var(--line);
+            border-left: 4px solid var(--accent);
+            border-radius: 14px;
+            padding: 22px 24px;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .item-title {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #ffffff;
+        }
+
+        .exp-date {
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .exp-org {
+            color: var(--muted);
+            font-size: 0.98rem;
+            margin-bottom: 12px;
+        }
+
+        .exp-item p {
+            margin: 0 0 12px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .tag {
+            font-size: 0.82rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #e0f2fe;
         }
 
         footer {
@@ -115,6 +253,24 @@
             background: rgba(10, 25, 47, 0.95);
             padding: 40px 0;
             color: var(--muted);
+            margin-top: 24px;
+        }
+
+        @media (max-width: 700px) {
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .hero-box,
+            .card {
+                padding: 24px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
         }
     </style>
 </head>
@@ -126,26 +282,5 @@
             <nav>
                 <ul>
                     <li><a href="index.html">Home</a></li>
-                    <li><a href="esperienze.html">Esperienze</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
-    <main class="wrap">
-        <section id="esperienze">
-            <div class="card">
-                <h2>Esperienze</h2>
-                <p>Contenuto…</p>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="wrap">
-            <p>© 2026 Luca Buratto. Ospitato su GitHub Pages.</p>
-        </div>
-    </footer>
-
-</body>
-</html>
+                    <li><a href="#lavoro">Lavoro</a></li>
+                    <li><a
